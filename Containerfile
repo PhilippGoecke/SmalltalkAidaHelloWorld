@@ -19,15 +19,17 @@ USER ${USER}
 RUN curl --fail --location --retry 5 --retry-delay 2 https://get.pharo.org/64/stable+vm | bash
 
 # Install Aida/Web
-RUN $HOME/pharo Pharo.image eval --save "
+RUN $HOME/pharo Pharo.image eval --save "$(cat <<'PHARO'
 Metacello new
   baseline: 'Aida';
   repository: 'github://AidaWeb/Aida:master/source';
   load.
-" || { test -f PharoDebug.log && cat PharoDebug.log; exit 1; }
+PHARO
+)" || { test -f PharoDebug.log && cat PharoDebug.log; exit 1; }
 
 # Create Aida site and Hello World app
 RUN $HOME/pharo Pharo.image eval --save "
+RUN $HOME/pharo Pharo.image eval --save "$(cat <<'PHARO'
 | site app |
 
 AIDARootApp := Object subclass: #AIDARootApp
@@ -51,7 +53,8 @@ app
 
 site addApplication: app.
 AIDASite default developmentMode: false.
-" || { test -f PharoDebug.log && cat PharoDebug.log; exit 1; }
+PHARO
+)" || { test -f PharoDebug.log && cat PharoDebug.log; exit 1; }
 
 EXPOSE 8080
 
