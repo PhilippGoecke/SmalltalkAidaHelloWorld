@@ -19,41 +19,10 @@ USER ${USER}
 RUN curl --fail --location --retry 5 --retry-delay 2 https://get.pharo.org/64/stable+vm | bash
 
 # Install Aida/Web
-RUN $HOME/pharo Pharo.image eval --save "$(cat <<'PHARO'
-Metacello new
-  baseline: 'Aida';
-  repository: 'github://AidaWeb/Aida:master/source';
-  load.
-PHARO
-)" || { test -f PharoDebug.log && cat PharoDebug.log; exit 1; }
+RUN $HOME/pharo Pharo.image eval --save "Metacello new baseline: 'Aida'; repository: 'github://AidaWeb/Aida:master/source'; load." || { test -f PharoDebug.log && cat PharoDebug.log; exit 1; }
 
 # Create Aida site and Hello World app
-RUN $HOME/pharo Pharo.image eval --save "$(cat <<'PHARO'
-| site app |
-
-AIDARootApp := Object subclass: #AIDARootApp
-  instanceVariableNames: ''
-  classVariableNames: ''
-  package: 'Aida-HelloWorld'.
-
-AIDARootApp compile: 'main
-  ^ WebElement new
-      addTextH1: ''Hello World from Aida!'';
-      yourself'.
-
-site := AIDASite new.
-site name: 'demo'.
-AIDASite default: site.
-
-app := AIDAApplication new.
-app
-  name: 'hello';
-  rootClass: AIDARootApp.
-
-site addApplication: app.
-AIDASite default developmentMode: false.
-PHARO
-)" || { test -f PharoDebug.log && cat PharoDebug.log; exit 1; }
+RUN $HOME/pharo Pharo.image eval --save "| site app | AIDARootApp := Object subclass: #AIDARootApp instanceVariableNames: '' classVariableNames: '' package: 'Aida-HelloWorld'. AIDARootApp compile: 'main ^ WebElement new addTextH1: ''Hello World from Aida!''; yourself'. site := AIDASite new. site name: 'demo'. AIDASite default: site. app := AIDAApplication new. app name: 'hello'; rootClass: AIDARootApp. site addApplication: app. AIDASite default developmentMode: false." || { test -f PharoDebug.log && cat PharoDebug.log; exit 1; }
 
 EXPOSE 8080
 
