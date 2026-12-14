@@ -28,7 +28,6 @@ PHARO
 )" || { test -f PharoDebug.log && cat PharoDebug.log; exit 1; }
 
 # Create Aida site and Hello World app
-RUN $HOME/pharo Pharo.image eval --save "
 RUN $HOME/pharo Pharo.image eval --save "$(cat <<'PHARO'
 | site app |
 
