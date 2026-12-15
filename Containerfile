@@ -21,7 +21,7 @@ RUN curl --fail --location --retry 5 --retry-delay 2 https://get.pharo.org/64/st
 RUN ./pharo Pharo.image eval --save " \
     Metacello new \
         baseline: 'Aida'; \
-        repository: 'http://smalltalkhub.com/mc/Aida/Aida/main'; \
+        repository: 'github://AidaWeb/Aida:master'; \
         load. \
     \
     \"Einfache HelloWorld-Komponente und App erstellen\" \
