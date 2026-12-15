@@ -20,8 +20,8 @@ RUN curl --fail --location --retry 5 --retry-delay 2 https://get.pharo.org/64/st
 
 RUN ./pharo Pharo.image eval --save " \
     Metacello new \
-        smalltalkhubUser: 'Janko' project: 'Aida'; \
-        configuration: 'Aida'; \
+        baseline: 'Aida'; \
+        repository: 'smalltalkhub://Janko/Aida'; \
         load. \
     \
     \"Einfache HelloWorld-Komponente und App erstellen\" \
